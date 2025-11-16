@@ -1,0 +1,43 @@
+# Core
+torch>=2.2
+torchvision>=0.17
+torchaudio>=2.2
+transformers>=4.45
+accelerate>=0.34
+tokenizers>=0.19
+
+# Data & classic ML
+numpy>=1.26
+pandas>=2.2
+scikit-learn>=1.5
+scipy>=1.13
+imbalanced-learn>=0.12
+
+# XAI & viz
+lime>=0.2.0.1
+matplotlib>=3.8
+seaborn>=0.13
+
+# NLP helpers
+langid==1.1.6
+emoji>=2.12
+beautifulsoup4>=4.12
+
+# Util
+tqdm>=4.66
+pyyaml>=6.0.1
+pydantic>=2.9
+regex>=2024.7.24
+ujson>=5.10
+joblib>=1.4
+
+# Web app
+flask>=3.0
+jinja2>=3.1
+
+# Testing & style (optional)
+pytest>=8.0
+pytest-cov>=5.0
+black>=24.8
+ruff>=0.6
+mypy>=1.11

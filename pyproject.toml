@@ -1,0 +1,157 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "depressor"
+version = "0.1.0"
+description = "DepTformer-XAI-SV: transformer ensemble with explainability for depression emotion/severity analysis"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Rezaul Haque", email = "rezaulhh603@gmail.com" }
+]
+keywords = [
+  "nlp", "transformers", "mental-health", "depression",
+  "multilabel", "multiclass", "explainable-ai", "lime", "flask"
+]
+
+# Core runtime deps used across phases (training, evaluation, explainability, serving)
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "scipy>=1.10",
+  "scikit-learn>=1.3",
+  "matplotlib>=3.7",
+  "pyyaml>=6.0",
+  "tqdm>=4.66",
+  "joblib>=1.3",
+
+  # HF stack
+  "transformers>=4.36",
+  "tokenizers>=0.15",
+  "datasets>=2.14",
+  "evaluate>=0.4",
+  "accelerate>=0.27",
+  "sentencepiece>=0.1.99",          # needed for XLM-R / multilingual
+  "safetensors>=0.4.2",
+
+  # Explainability
+  "lime>=0.2.0.1",
+
+  # Serving
+  "flask>=3.0",
+  "gunicorn>=21.2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "black>=24.1.0",
+  "ruff>=0.4.0",
+  "mypy>=1.6.1",
+  "pytest>=7.4",
+  "pytest-cov>=4.1",
+  "types-PyYAML>=6.0.12.12",
+]
+gpu = [
+  # install CUDA-specific torch manually per environment if needed
+  # e.g. 'pip install --index-url https://download.pytorch.org/whl/cu121 torch torchvision'
+]
+
+[project.urls]
+Homepage = "https://example.com"
+Repository = "https://example.com/repo"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+# Include Flask templates/static and any non-Python assets
+[tool.setuptools.package-data]
+"depressor.serving.flask_app" = [
+  "templates/*.html",
+  "static/*",
+]
+
+# ---------------------------
+# Code Style / Lint / Types
+# ---------------------------
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+include = "\\.pyi?$"
+exclude = """
+/(
+  \\.venv
+| build
+| dist
+| __pycache__
+| .*\\.egg-info
+)/
+"""
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+exclude = [
+  ".venv",
+  "build",
+  "dist",
+  "__pycache__",
+]
+select = [
+  "E", "F", "I",  # pycodestyle/pyflakes/imports
+  "B",            # flake8-bugbear
+  "UP",           # pyupgrade
+]
+ignore = [
+  "E203",  # handled by black
+  "E501",  # line length handled by black
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["depressor"]
+profile = "black"
+
+[tool.mypy]
+python_version = "3.10"
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_return_any = true
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+ignore_missing_imports = true
+show_error_codes = true
+pretty = true
+exclude = [
+  "\\.venv",
+  "build",
+  "dist",
+  "__pycache__",
+]
+
+# ---------------------------
+# Tests
+# ---------------------------
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-ra -q --strict-markers"
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+
+# ---------------------------
+# Coverage (optional)
+# ---------------------------
+[tool.coverage.run]
+branch = true
+source = ["src/depressor"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true

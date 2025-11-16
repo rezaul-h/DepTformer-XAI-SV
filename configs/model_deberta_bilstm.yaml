@@ -1,0 +1,19 @@
+model:
+  name: "deberta_bilstm"
+  pretrained_name: "microsoft/deberta-base"
+  pooling: "avg"             # average token embeddings before BiLSTM
+  bilstm:
+    hidden_size: 256
+    num_layers: 1
+    bidirectional: true
+    dropout: 0.1
+  head:
+    multilabel:
+      type: "linear_sigmoid"
+      dropout: 0.3
+      num_labels: 8
+    multiclass:
+      type: "linear_softmax"
+      dropout: 0.3
+      num_labels: 4
+train_ref: "configs/train_defaults.yaml"

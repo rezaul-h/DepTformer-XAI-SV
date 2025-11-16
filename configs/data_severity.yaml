@@ -1,0 +1,37 @@
+task: "severity"
+labels:
+  type: "multiclass"
+  classes: ["minimal", "mild", "moderate", "severe"]
+
+splits:
+  k_folds: 5
+  stratification: "standard"
+
+preprocessing:
+  lowercase: true
+  html_strip: true
+  url_placeholder: "<URL>"
+  user_placeholder: "<USER>"
+  num_placeholder: "<NUM>"
+  emojis_keep: true
+  emoji_placeholders: true
+  min_chars: 20
+  min_tokens: 3
+  lang_filter: true
+  langid_threshold: 0.95
+  deduplicate: true
+  jaccard_threshold: 0.9
+
+imbalance:
+  class_weights: "inverse_freq_norm"
+  oversampling:
+    enable: false   # not used for multi-class in paper
+
+loss:
+  name: "weighted_cross_entropy"
+
+paths:
+  raw_dir: "data/raw/severity"
+  processed_dir: "data/processed/severity"
+  folds_dir: "data/folds/severity"
+  artifacts_dir: "artifacts/severity"

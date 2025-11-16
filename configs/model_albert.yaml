@@ -1,0 +1,13 @@
+model:
+  name: "albert"
+  pretrained_name: "albert-base-v2"
+  head:
+    multilabel:
+      type: "linear_sigmoid"
+      dropout: 0.3
+      num_labels: 8
+    multiclass:
+      type: "linear_softmax"
+      dropout: 0.3
+      num_labels: 4
+train_ref: "configs/train_defaults.yaml"

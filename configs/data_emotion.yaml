@@ -1,0 +1,45 @@
+task: "emotion"
+labels:
+  type: "multilabel"
+  classes: ["anger", "cognitive_dysfunction", "emptiness", "hopelessness", "loneliness", "sadness", "suicidal_intent", "worthlessness"]
+
+splits:
+  k_folds: 5
+  stratification: "iterative"  # preserves label co-occurrence for multilabel
+
+preprocessing:
+  lowercase: true
+  html_strip: true
+  url_placeholder: "<URL>"
+  user_placeholder: "<USER>"
+  num_placeholder: "<NUM>"
+  emojis_keep: true
+  emoji_placeholders: true
+  min_chars: 20
+  min_tokens: 3
+  lang_filter: true
+  langid_threshold: 0.95
+  deduplicate: true
+  jaccard_threshold: 0.9
+
+imbalance:
+  class_weights: "inverse_freq_norm"
+  oversampling:
+    enable: true
+    cap_ratio: 0.5           # minority up to 50% of majority (train fold only)
+
+loss:
+  name: "weighted_bce"
+
+thresholding:
+  per_class: true
+  grid:
+    start: 0.30
+    end: 0.70
+    step: 0.05
+
+paths:
+  raw_dir: "data/raw/emotion"
+  processed_dir: "data/processed/emotion"
+  folds_dir: "data/folds/emotion"
+  artifacts_dir: "artifacts/emotion"

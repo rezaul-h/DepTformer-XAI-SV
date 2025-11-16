@@ -1,0 +1,16 @@
+ensemble:
+  type: "validation_weighted_softvote"
+  sources:
+    - task: "emotion"
+      backbones: ["distilbert", "albert", "xlmr", "deberta_bilstm"]
+      weight_source_metric: "val_macro_f1"
+      thresholding:
+        use_per_class_thresholds: true
+        thresholds_path: "artifacts/emotion/thresholds/per_class.json"
+    - task: "severity"
+      backbones: ["distilbert", "albert", "xlmr", "deberta_bilstm"]
+      weight_source_metric: "val_macro_f1"
+      thresholding:
+        use_per_class_thresholds: false
+paths:
+  artifacts_root: "artifacts"

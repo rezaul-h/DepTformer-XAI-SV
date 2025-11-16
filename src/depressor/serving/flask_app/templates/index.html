@@ -1,0 +1,90 @@
+<!-- src/depressor/serving/flask_app/templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DepTformer-XAI-SV — Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 2rem; }
+    .card { padding: 1rem; border: 1px solid #e5e7eb; border-radius: 12px; margin-bottom: 1rem; }
+    button { padding: 0.6rem 1rem; border-radius: 10px; border: 1px solid #e5e7eb; cursor: pointer; }
+    input, textarea, select { width: 100%; padding: 0.6rem; border: 1px solid #e5e7eb; border-radius: 10px; }
+    .row { display: flex; gap: 1rem; }
+    .row > * { flex: 1; }
+    .pill { padding: 0.2rem 0.6rem; border-radius: 9999px; background: #eef2ff; margin-right: 0.25rem; display: inline-block; }
+    .muted { color: #6b7280; }
+    pre { background: #0b1020; color: #e5e7eb; padding: 1rem; border-radius: 10px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <h1>DepTformer-XAI-SV — Demo</h1>
+  <p class="muted">Task: <strong>{{ task }}</strong></p>
+
+  <div class="card">
+    <h3>Predict</h3>
+    <textarea id="text" rows="4" placeholder="Paste some text..."></textarea>
+    <br><br>
+    <button onclick="predict()">Predict</button>
+    <div id="pred_out"></div>
+  </div>
+
+  <div class="card">
+    <h3>Explain (LIME)</h3>
+    <div class="row">
+      <div>
+        <textarea id="x_text" rows="4" placeholder="Same or different text for explanation..."></textarea>
+      </div>
+      <div>
+        <label>Target class (for multi-label)</label>
+        <select id="x_class">
+          <option value="">(auto for multiclass)</option>
+          {% for c in classes %}
+          <option value="{{ c }}">{{ c }}</option>
+          {% endfor %}
+        </select>
+        <label>Num features</label>
+        <input id="x_feats" type="number" value="10"/>
+        <label>Num samples</label>
+        <input id="x_samples" type="number" value="500"/>
+      </div>
+    </div>
+    <br>
+    <button onclick="explain()">Explain</button>
+    <div id="exp_out"></div>
+  </div>
+
+  <script>
+    async function predict() {
+      const val = document.getElementById('text').value.trim();
+      if (!val) return;
+      const res = await fetch('/predict', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ texts: [val] })
+      });
+      const data = await res.json();
+      document.getElementById('pred_out').innerHTML =
+        '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+    }
+
+    async function explain() {
+      const text = document.getElementById('x_text').value.trim();
+      const target = document.getElementById('x_class').value;
+      const feats = parseInt(document.getElementById('x_feats').value || '10', 10);
+      const samples = parseInt(document.getElementById('x_samples').value || '500', 10);
+      if (!text) return;
+      const payload = { text, num_features: feats, num_samples: samples };
+      if (target) payload.target_class = target;
+      const res = await fetch('/explain', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      document.getElementById('exp_out').innerHTML =
+        '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+    }
+  </script>
+</body>
+</html>

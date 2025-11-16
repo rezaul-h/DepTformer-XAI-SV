@@ -1,0 +1,21 @@
+# Global hyperparameter search ranges (applies to all tasks/models)
+search:
+  optimizer: ["Adam", "AdamW"]
+  learning_rate: [1.0e-5, 2.0e-5, 3.0e-5, 5.0e-5]
+  scheduler: ["linear", "cosine"]
+  warmup_pct: [0.0, 0.1, 0.2]
+  batch_size: [8, 16, 32]
+  max_epochs: [10, 20, 50]
+  early_stopping_patience: [2, 3, 5]
+  dropout: [0.1, 0.3, 0.5]
+  weight_decay: [0.0, 0.01, 0.05]
+  grad_clip: [null, 1.0]
+  max_seq_len: [128, 256, 384]
+  trials_per_model: 12
+
+defaults:
+  seed: 42
+  folds: 5
+  fp16: true
+  save_best_only: true
+  metric_primary: "macro_f1"

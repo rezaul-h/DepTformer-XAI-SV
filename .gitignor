@@ -1,0 +1,35 @@
+# venv & cache
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+.ipynb_checkpoints/
+
+# build
+build/
+dist/
+*.egg-info/
+
+# data & artifacts
+data/
+artifacts/
+runs/
+outputs/
+checkpoints/
+results/
+.cache/
+.hf/
+
+# env
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

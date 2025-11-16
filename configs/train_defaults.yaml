@@ -1,0 +1,13 @@
+train:
+  optimizer: "AdamW"
+  learning_rate: 2.0e-5
+  scheduler: "linear"
+  warmup_pct: 0.1
+  batch_size: 16
+  max_epochs: 10
+  early_stopping_patience: 3
+  dropout: 0.3
+  weight_decay: 0.01
+  grad_clip: 1.0
+  max_seq_len: 256
+  fp16: true
