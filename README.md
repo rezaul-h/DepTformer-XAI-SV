@@ -1,6 +1,6 @@
-# Depressor Project Skeleton
+# DepTformer-XAI-SV Project
 
-This directory provides a structured scaffold for the Depression_New_Submit (5) experiments, aligning code, data, and documentation in one place. The codebase is organized for rigorous, reproducible experiments (macro/micro metrics, ablations, LOBO, XAI faithfulness) and a minimal Flask demo for interpretability. Not a clinical device. Research use only.
+This directory provides a structured scaffold for the DepTformer-XAI-SV experiments, aligning code, data, and documentation in one place. The codebase is organized for rigorous, reproducible experiments (macro/micro metrics, ablations, LOBO, XAI faithfulness) and a minimal Flask demo for interpretability. Not a clinical device. Research use only.
 
 ## Layout
 - `requirements.txt` lists pinned runtime dependencies.
